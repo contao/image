@@ -704,6 +704,73 @@ class ResizerTest extends TestCase
         $this->assertSame(100, getimagesize($imagePath)[0]);
     }
 
+    /**
+     * @dataProvider getLongFilenames
+     */
+    public function testResizeTruncatesLongFilenames(string $filename, bool $withSecret): void
+    {
+        $calculator = $this->createMock(ResizeCalculator::class);
+        $calculator
+            ->method('calculate')
+            ->willReturn(new ResizeCoordinates(new Box(100, 100), new Point(0, 0), new Box(100, 100)))
+        ;
+
+        $resizer = $this->createResizer($withSecret, null, $calculator);
+
+        if (!is_dir($this->rootDir)) {
+            (new Filesystem())->mkdir($this->rootDir);
+        }
+
+        $path = Path::join($this->rootDir, $filename.'.jpg');
+
+        (new GdImagine())
+            ->create(new Box(100, 100))
+            ->save($path)
+        ;
+
+        $image = $this->createMock(Image::class);
+        $image
+            ->method('getDimensions')
+            ->willReturn(new ImageDimensions(new Box(200, 200)))
+        ;
+
+        $image
+            ->method('getPath')
+            ->willReturn($path)
+        ;
+
+        $image
+            ->method('getImagine')
+            ->willReturn(new GdImagine())
+        ;
+
+        $resizedImage = $resizer->resize($image, $this->createMock(ResizeConfiguration::class), new ResizeOptions());
+        $resizedFilename = basename($resizedImage->getPath());
+
+        $this->assertFileExists($resizedImage->getPath());
+        $this->assertLessThanOrEqual(250, \strlen($resizedFilename));
+        $this->assertSame(1, preg_match('//u', $resizedFilename), 'Filename must be valid UTF-8');
+        $this->assertStringStartsWith(substr($resizedFilename, 0, -\strlen(strrchr($resizedFilename, '-'))), $filename);
+
+        if ($withSecret) {
+            $this->assertMatchesRegularExpression('(-[0-9a-z]{15}\.jpg$)', $resizedFilename);
+        } else {
+            $this->assertMatchesRegularExpression('(-[0-9a-f]{8}\.jpg$)', $resizedFilename);
+        }
+    }
+
+    public function getLongFilenames(): \Generator
+    {
+        foreach ([true, false] as $withSecret) {
+            $suffix = $withSecret ? ' with secret' : ' without secret';
+
+            yield 'ASCII'.$suffix => [str_repeat('a', 250), $withSecret];
+            yield '2-byte UTF-8'.$suffix => [str_repeat('ä', 125), $withSecret];
+            yield '3-byte UTF-8'.$suffix => ['a'.str_repeat('€', 83), $withSecret];
+            yield '4-byte UTF-8'.$suffix => ['ab'.str_repeat('😀', 62), $withSecret];
+        }
+    }
+
     public function testResizeUndefinedSize(): void
     {
         $imagePath = Path::join($this->rootDir, 'dummy.jpg');
