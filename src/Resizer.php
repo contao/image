@@ -328,9 +328,9 @@ class Resizer implements ResizerInterface
 
         $suffix = '-'.substr($hash, 1).'.'.$extension;
 
-        // Limit the filename to 250 bytes, so that the deferred image storage
-        // can still append its ".json" suffix within the 255 bytes limit
-        $filename = mb_strcut($pathinfo['filename'], 0, 250 - \strlen($suffix), 'UTF-8');
+        // Limit the filename to 122 bytes, so that the deferred image storage
+        // can still append its ".json" suffix within the 127 bytes limit
+        $filename = mb_strcut($pathinfo['filename'], 0, 122 - \strlen($suffix), 'UTF-8');
 
         return Path::join($hash[0], $filename.$suffix);
     }

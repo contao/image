@@ -748,7 +748,7 @@ class ResizerTest extends TestCase
         $resizedFilename = basename($resizedImage->getPath());
 
         $this->assertFileExists($resizedImage->getPath());
-        $this->assertLessThanOrEqual(250, \strlen($resizedFilename));
+        $this->assertLessThanOrEqual(122, \strlen($resizedFilename));
         $this->assertSame(1, preg_match('//u', $resizedFilename), 'Filename must be valid UTF-8');
         $this->assertStringStartsWith(substr($resizedFilename, 0, -\strlen(strrchr($resizedFilename, '-'))), $filename);
 
