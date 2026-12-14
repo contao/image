@@ -262,6 +262,6 @@ abstract class IsobmffContainer extends AbstractContainer
 
     private function parseXmp(string $xmp): void
     {
-        $this->metadata[] = [XmpFormat::NAME => $this->parseFormat(XmpFormat::NAME, $xmp)];
+        $this->metadata[] = [XmpFormat::NAME => $this->parseFormat(XmpFormat::NAME, rtrim($xmp, "\0"))];
     }
 }
