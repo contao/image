@@ -1,13 +1,16 @@
 {
     "require": {
-        "contao/easy-coding-standard": "^5.0"
+        "contao/easy-coding-standard": "^6.12"
     },
     "conflict": {
-        "slevomat/coding-standard": ">= 8.16"
+        "symplify/easy-coding-standard": ">= 13.3"
     },
     "config": {
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "platform": {
+            "php": "8.1"
         }
     }
 }

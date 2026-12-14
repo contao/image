@@ -19,7 +19,7 @@ jobs:
             - name: Setup PHP
               uses: shivammathur/setup-php@v2
               with:
-                  php-version: 8.2
+                  php-version: 8.6
                   extensions: exif, dom, fileinfo, filter, gd, hash, intl, json, mbstring, pcre, pdo, zlib
                   coverage: pcov
 
@@ -49,7 +49,7 @@ jobs:
             - name: Setup PHP
               uses: shivammathur/setup-php@v2
               with:
-                  php-version: 8.2
+                  php-version: 8.6
                   extensions: exif, dom, fileinfo, filter, gd, hash, intl, json, mbstring, pcre, pdo, zlib
                   coverage: none
 
@@ -64,18 +64,18 @@ jobs:
             - name: Install ECS
               uses: ramsey/composer-install@v3
               with:
-                  working-directory: tools/ecs
+                  working-directory: vendor-bin/ecs
 
             - name: Check the coding style
-              run: tools/ecs/vendor/bin/ecs check src tests --config tools/ecs/config/default.php --no-progress-bar --ansi
+              run: vendor-bin/ecs/vendor/bin/ecs check --no-progress-bar --ansi
 
             - name: Install PHPStan
               uses: ramsey/composer-install@v3
               with:
-                  working-directory: tools/phpstan
+                  working-directory: vendor-bin/phpstan
 
             - name: Analyze the code
-              run: tools/phpstan/vendor/bin/phpstan analyse --no-progress
+              run: vendor-bin/phpstan/vendor/bin/phpstan analyse --no-progress
 
     tests:
         name: PHP ${{ matrix.php }}
@@ -84,7 +84,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                php: [7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5]
+                php: [7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6]
         steps:
             - name: Setup PHP
               uses: shivammathur/setup-php@v2
@@ -105,7 +105,7 @@ jobs:
               run: vendor/bin/phpunit --colors=always
 
     nightly:
-        name: PHP 8.6
+        name: PHP 8.7
         runs-on: ubuntu-latest
         continue-on-error: true
         if: github.event_name != 'push'
@@ -113,7 +113,7 @@ jobs:
             - name: Setup PHP
               uses: shivammathur/setup-php@v2
               with:
-                  php-version: 8.3
+                  php-version: 8.7
                   extensions: exif, dom, fileinfo, filter, gd, hash, intl, json, mbstring, pcre, pdo_mysql, zlib
                   coverage: none
 
@@ -137,7 +137,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                php: [7.2, 7.4, 8.0]
+                php: [7.2, 7.4, 8.0, 8.6]
         steps:
             - name: Setup PHP
               uses: shivammathur/setup-php@v2
@@ -166,7 +166,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                php: [7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5]
+                php: [7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6]
         steps:
             - name: Setup PHP
               uses: shivammathur/setup-php@v2

@@ -49,8 +49,7 @@
     },
     "extra": {
         "bamarni-bin": {
-            "bin-links": false,
-            "target-directory": "tools"
+            "bin-links": false
         }
     },
     "scripts": {
@@ -59,8 +58,8 @@
             "@cs-fixer",
             "@phpstan"
         ],
-        "cs-fixer": "@php tools/ecs/vendor/bin/ecs check src tests tools/ecs/config --config tools/ecs/config/default.php --fix --ansi",
-        "phpstan": "@php tools/phpstan/vendor/bin/phpstan analyze --ansi",
+        "cs-fixer": "@php vendor-bin/ecs/vendor/bin/ecs check --fix --ansi",
+        "phpstan": "@php vendor-bin/phpstan/vendor/bin/phpstan analyze --ansi",
         "unit-tests": "vendor/bin/phpunit --colors=always"
     },
     "config": {
