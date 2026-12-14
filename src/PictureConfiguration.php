@@ -116,6 +116,6 @@ class PictureConfiguration
             return;
         }
 
-        throw new InvalidArgumentException(sprintf('Invalid image format "%s".', $format));
+        throw new InvalidArgumentException(\sprintf('Invalid image format "%s".', $format));
     }
 }

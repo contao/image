@@ -91,7 +91,8 @@ class ImageTest extends TestCase
 
     public function testGetUrl(): void
     {
-        $image = $this->createImage('C:\path\to\a\filename with special&<>"\'%2Fchars.jpeg');
+        $ds = \DIRECTORY_SEPARATOR;
+        $image = $this->createImage("C:{$ds}path{$ds}to{$ds}a{$ds}filename with special&<>\"'%2Fchars.jpeg");
 
         $this->assertSame('path/to/a/filename%20with%20special%26%3C%3E%22%27%252Fchars.jpeg', $image->getUrl('C:/'));
         $this->assertSame('to/a/filename%20with%20special%26%3C%3E%22%27%252Fchars.jpeg', $image->getUrl('C:/path'));
@@ -112,6 +113,8 @@ class ImageTest extends TestCase
 
     public function testGetUrlRealtivePath(): void
     {
+        $ds = \DIRECTORY_SEPARATOR;
+
         foreach ([
             '/path/to/a/file.png',
             '/path/to/a/subdir/../file.png',
@@ -132,32 +135,32 @@ class ImageTest extends TestCase
         }
 
         foreach ([
-            'C:\path\to\a\file.png',
-            'C:\path\to\a/subdir\..\file.png',
-            'C:\path/subdir\..\to\a/file.png',
+            "C:{$ds}path{$ds}to{$ds}a{$ds}file.png",
+            "C:{$ds}path{$ds}to{$ds}a/subdir{$ds}..{$ds}file.png",
+            "C:{$ds}path/subdir{$ds}..{$ds}to{$ds}a/file.png",
         ] as $imagePath) {
             $image = $this->createImage($imagePath);
 
-            $this->assertSame('path/to/a/file.png', $image->getUrl('C:\\'));
-            $this->assertSame('to/a/file.png', $image->getUrl('C:\path'));
+            $this->assertSame('path/to/a/file.png', $image->getUrl("C:{$ds}"));
+            $this->assertSame('to/a/file.png', $image->getUrl("C:{$ds}path"));
             $this->assertSame('to/a/file.png', $image->getUrl('C:/path'));
-            $this->assertSame('file.png', $image->getUrl('C:\path\to\a'));
-            $this->assertSame('file.png', $image->getUrl('C:\path/to/a'));
-            $this->assertSame('file.png', $image->getUrl('C:\path\to\a\subdir\..'));
-            $this->assertSame('file.png', $image->getUrl('C:\path\to\subdir\..\a'));
-            $this->assertSame('file.png', $image->getUrl('C:\path\subdir\..\to\a'));
-            $this->assertSame('file.png', $image->getUrl('C:\path\subdir/../to\a'));
+            $this->assertSame('file.png', $image->getUrl("C:{$ds}path{$ds}to{$ds}a"));
+            $this->assertSame('file.png', $image->getUrl("C:{$ds}path/to/a"));
+            $this->assertSame('file.png', $image->getUrl("C:{$ds}path{$ds}to{$ds}a{$ds}subdir{$ds}.."));
+            $this->assertSame('file.png', $image->getUrl("C:{$ds}path{$ds}to{$ds}subdir{$ds}..{$ds}a"));
+            $this->assertSame('file.png', $image->getUrl("C:{$ds}path{$ds}subdir{$ds}..{$ds}to{$ds}a"));
+            $this->assertSame('file.png', $image->getUrl("C:{$ds}path{$ds}subdir/../to{$ds}a"));
             $this->assertSame(
                 'https://example.com/images/to/a/file.png',
-                $image->getUrl('C:\path', 'https://example.com/images/')
+                $image->getUrl("C:{$ds}path", 'https://example.com/images/')
             );
         }
 
-        $image = $this->createImage('C:\path/subdir\..\to\a/file.png');
+        $image = $this->createImage("C:{$ds}path/subdir{$ds}..{$ds}to{$ds}a/file.png");
 
         $this->expectException(InvalidArgumentException::class);
 
-        $image->getUrl('C:\path/subdir');
+        $image->getUrl("C:{$ds}path/subdir");
     }
 
     public function testGetDimensions(): void
@@ -244,7 +247,7 @@ class ImageTest extends TestCase
         $this->assertSame($expectedOrientation ?? $orientation, $dimensions->getOrientation());
     }
 
-    public function getDimensionsFromExifRotated(): \Generator
+    public static function getDimensionsFromExifRotated(): iterable
     {
         yield [ImageDimensions::ORIENTATION_NORMAL, 22, 11, 22, 11];
         yield [ImageDimensions::ORIENTATION_90, 22, 11, 11, 22];

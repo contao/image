@@ -20,6 +20,7 @@ class ResizeConfigurationInterfaceTest extends TestCase
 {
     /**
      * @group legacy
+     *
      * @expectedDeprecation Using the "ResizeConfigurationInterface" has been deprecated and will no longer work in contao/image 2.0. Use the "Contao\Image\ResizeConfiguration" class instead.
      */
     public function testConstants(): void

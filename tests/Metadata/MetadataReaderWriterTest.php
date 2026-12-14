@@ -45,7 +45,7 @@ class MetadataReaderWriterTest extends TestCase
         );
     }
 
-    public function getParse(): \Generator
+    public static function getParse(): iterable
     {
         $paths = [
             'jxl1.jxl' => [
@@ -187,11 +187,11 @@ class MetadataReaderWriterTest extends TestCase
         }
 
         if (!$supported) {
-            $this->markTestSkipped(sprintf('Format "%s" not supported on this system', $format));
+            $this->markTestSkipped(\sprintf('Format "%s" not supported on this system', $format));
         }
     }
 
-    public function getFormats(): \Generator
+    public static function getFormats(): iterable
     {
         yield ['png', 'gif', 'jpg', 'webp'];
     }

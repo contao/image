@@ -27,8 +27,8 @@ interface ImageInterface
     public function getPath(): string;
 
     /**
-     * Returns the URL relative to the specified root directory,
-     * optionally prefixed with the specified URL prefix.
+     * Returns the URL relative to the specified root directory, optionally prefixed
+     * with the specified URL prefix.
      */
     public function getUrl(string $rootDir, string $prefix = ''): string;
 

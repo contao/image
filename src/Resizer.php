@@ -66,7 +66,7 @@ class Resizer implements ResizerInterface
      * @param Filesystem|null           $filesystem
      * @param MetadataReaderWriter|null $metadataReaderWriter
      */
-    public function __construct(string $cacheDir/*, string $secret, ResizeCalculator $calculator = null, Filesystem $filesystem = null, MetadataReaderWriter $metadataReaderWriter = null*/)
+    public function __construct(string $cacheDir/* , string $secret, ResizeCalculator $calculator = null, Filesystem $filesystem = null, MetadataReaderWriter $metadataReaderWriter = null */)
     {
         if (\func_num_args() > 1 && \is_string(func_get_arg(1))) {
             $secret = func_get_arg(1);
@@ -96,19 +96,19 @@ class Resizer implements ResizerInterface
         if (!$calculator instanceof ResizeCalculator) {
             $type = \is_object($calculator) ? \get_class($calculator) : \gettype($calculator);
 
-            throw new \TypeError(sprintf('%s(): Argument #3 ($calculator) must be of type ResizeCalculator|null, %s given', __METHOD__, $type));
+            throw new \TypeError(\sprintf('%s(): Argument #3 ($calculator) must be of type ResizeCalculator|null, %s given', __METHOD__, $type));
         }
 
         if (!$filesystem instanceof Filesystem) {
             $type = \is_object($filesystem) ? \get_class($filesystem) : \gettype($filesystem);
 
-            throw new \TypeError(sprintf('%s(): Argument #4 ($filesystem) must be of type ResizeCalculator|null, %s given', __METHOD__, $type));
+            throw new \TypeError(\sprintf('%s(): Argument #4 ($filesystem) must be of type ResizeCalculator|null, %s given', __METHOD__, $type));
         }
 
         if (!$metadataReaderWriter instanceof MetadataReaderWriter) {
             $type = \is_object($metadataReaderWriter) ? \get_class($metadataReaderWriter) : \gettype($metadataReaderWriter);
 
-            throw new \TypeError(sprintf('%s(): Argument #5 ($metadataReaderWriter) must be of type MetadataReaderWriter|null, %s given', __METHOD__, $type));
+            throw new \TypeError(\sprintf('%s(): Argument #5 ($metadataReaderWriter) must be of type MetadataReaderWriter|null, %s given', __METHOD__, $type));
         }
 
         if ('' === $secret) {
@@ -165,7 +165,8 @@ class Resizer implements ResizerInterface
         }
 
         if ($imagineImage instanceof SvgImage || $imagineImage instanceof GdImage) {
-            // Backwards compatibility with imagine/imagine <= 1.2.4 and contao/imagine-svg <= 1.0.3
+            // Backwards compatibility with imagine/imagine <= 1.2.4 and contao/imagine-svg
+            // <= 1.0.3
             $filter = ImagineImageInterface::FILTER_UNDEFINED;
         } else {
             $filter = $imagineOptions['resampling-filter'] ?? ImagineImageInterface::FILTER_LANCZOS;
@@ -328,8 +329,8 @@ class Resizer implements ResizerInterface
 
         $suffix = '-'.substr($hash, 1).'.'.$extension;
 
-        // Limit the filename to 122 bytes, so that the deferred image storage
-        // can still append its ".json" suffix within the 127 bytes limit
+        // Limit the filename to 122 bytes, so that the deferred image storage can still
+        // append its ".json" suffix within the 127 bytes limit
         $filename = mb_strcut($pathinfo['filename'], 0, 122 - \strlen($suffix), 'UTF-8');
 
         return Path::join($hash[0], $filename.$suffix);

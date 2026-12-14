@@ -21,6 +21,8 @@ trigger_deprecation('contao/image', '1.1', 'Using the "ResizeConfigurationInterf
 interface ResizeConfigurationInterface
 {
     public const MODE_CROP = 'crop';
+
     public const MODE_BOX = 'box';
+
     public const MODE_PROPORTIONAL = 'proportional';
 }

@@ -118,7 +118,7 @@ class DeferredImageStorageFilesystemTest extends TestCase
         $storage->releaseLock($key);
     }
 
-    public function getValues(): \Generator
+    public static function getValues(): iterable
     {
         yield ['foo', ['foo' => 'bar']];
         yield ['foo/bar.baz', ['foo' => ['nested' => ['array', 0, false]]]];
@@ -183,7 +183,7 @@ class DeferredImageStorageFilesystemTest extends TestCase
         $storage->set($key, []);
     }
 
-    public function invalidKeys(): \Generator
+    public static function invalidKeys(): iterable
     {
         yield ['/foo'];
         yield ['foo/'];

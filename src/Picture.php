@@ -48,7 +48,7 @@ class Picture implements PictureInterface
             trigger_deprecation('contao/image', '1.2', 'Passing NULL as $rootDir is deprecated and will no longer work in version 2.0. Use the getRawImg() method instead.');
 
             if ('' !== $prefix) {
-                throw new InvalidArgumentException(sprintf('Prefix must no be specified if rootDir is null, given "%s"', $prefix));
+                throw new InvalidArgumentException(\sprintf('Prefix must no be specified if rootDir is null, given "%s"', $prefix));
             }
 
             return $this->img;
@@ -74,7 +74,7 @@ class Picture implements PictureInterface
             trigger_deprecation('contao/image', '1.2', 'Passing NULL as $rootDir is deprecated and will no longer work in version 2.0. Use the getRawSources() method instead.');
 
             if ('' !== $prefix) {
-                throw new InvalidArgumentException(sprintf('Prefix must no be specified if rootDir is null, given "%s"', $prefix));
+                throw new InvalidArgumentException(\sprintf('Prefix must no be specified if rootDir is null, given "%s"', $prefix));
             }
 
             return $this->sources;

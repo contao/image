@@ -17,6 +17,7 @@ use Contao\Image\Exception\InvalidImageMetadataException;
 class IptcFormat extends AbstractFormat
 {
     public const NAME = 'iptc';
+
     public const DEFAULT_PRESERVE_KEYS = ['2#116', '2#080', '2#115', '2#110'];
 
     public function serialize(ImageMetadata $metadata, array $preserveKeys): string

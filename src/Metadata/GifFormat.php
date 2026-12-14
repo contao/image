@@ -15,6 +15,7 @@ namespace Contao\Image\Metadata;
 class GifFormat extends AbstractFormat
 {
     public const NAME = 'gif';
+
     public const DEFAULT_PRESERVE_KEYS = ['Comment'];
 
     public function serialize(ImageMetadata $metadata, array $preserveKeys): string

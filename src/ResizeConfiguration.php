@@ -17,6 +17,7 @@ use Contao\Image\Exception\InvalidArgumentException;
 class ResizeConfiguration
 {
     public const MODE_CROP = 'crop';
+
     public const MODE_BOX = 'box';
 
     /**

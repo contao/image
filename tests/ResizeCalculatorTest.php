@@ -119,7 +119,7 @@ class ResizeCalculatorTest extends TestCase
         }
     }
 
-    public function getCalculateDataWithoutImportantPart(): \Generator
+    public static function getCalculateDataWithoutImportantPart(): iterable
     {
         yield 'No dimensions' => [
             [null, null, 100, 100, null],
@@ -637,7 +637,7 @@ class ResizeCalculatorTest extends TestCase
         }
     }
 
-    public function getCalculateDataWithImportantPart(): \Generator
+    public static function getCalculateDataWithImportantPart(): iterable
     {
         yield 'No dimensions zoom 0' => [
             [null, null, 100, 100, null, 0, ['x' => 20, 'y' => 20, 'width' => 60, 'height' => 60]],
