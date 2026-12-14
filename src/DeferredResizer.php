@@ -41,7 +41,7 @@ class DeferredResizer extends Resizer implements DeferredResizerInterface
      * @param DeferredImageStorageInterface|null $storage
      * @param MetadataReaderWriter|null          $metadataReaderWriter
      */
-    public function __construct(string $cacheDir/*, string $secret, ResizeCalculator $calculator = null, Filesystem $filesystem = null, DeferredImageStorageInterface $storage = null, MetadataReaderWriter $metadataReaderWriter = null*/)
+    public function __construct(string $cacheDir/* , string $secret, ResizeCalculator $calculator = null, Filesystem $filesystem = null, DeferredImageStorageInterface $storage = null, MetadataReaderWriter $metadataReaderWriter = null */)
     {
         if (\func_num_args() > 1 && \is_string(func_get_arg(1))) {
             $secret = func_get_arg(1);
@@ -63,7 +63,7 @@ class DeferredResizer extends Resizer implements DeferredResizerInterface
         }
 
         if (!$storage instanceof DeferredImageStorageInterface) {
-            throw new \TypeError(sprintf('%s(): Argument #5 ($storage) must be of type DeferredImageStorageInterface|null, %s given', __METHOD__, get_debug_type($storage)));
+            throw new \TypeError(\sprintf('%s(): Argument #5 ($storage) must be of type DeferredImageStorageInterface|null, %s given', __METHOD__, get_debug_type($storage)));
         }
 
         if (null === $secret) {
@@ -117,7 +117,7 @@ class DeferredResizer extends Resizer implements DeferredResizerInterface
     public function resizeDeferredImage(DeferredImageInterface $image, bool $blocking = true): ?ImageInterface
     {
         if (!Path::isBasePath($this->cacheDir, $image->getPath())) {
-            throw new InvalidArgumentException(sprintf('Path "%s" is not inside cache directory "%s"', $image->getPath(), $this->cacheDir));
+            throw new InvalidArgumentException(\sprintf('Path "%s" is not inside cache directory "%s"', $image->getPath(), $this->cacheDir));
         }
 
         $targetPath = Path::makeRelative($image->getPath(), $this->cacheDir);
@@ -135,7 +135,7 @@ class DeferredResizer extends Resizer implements DeferredResizerInterface
 
         if (null === $config) {
             if ($blocking) {
-                throw new RuntimeException(sprintf('Unable to acquire lock for "%s"', $targetPath));
+                throw new RuntimeException(\sprintf('Unable to acquire lock for "%s"', $targetPath));
             }
 
             return null;

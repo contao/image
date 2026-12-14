@@ -81,7 +81,7 @@ class ResizeCoordinates
         }
 
         if (!$coordinates instanceof self) {
-            throw new InvalidArgumentException(sprintf('$coordinates must be an instance of ResizeCoordinates or BoxInterface, "%s" given', \get_class($coordinates)));
+            throw new InvalidArgumentException(\sprintf('$coordinates must be an instance of ResizeCoordinates or BoxInterface, "%s" given', \get_class($coordinates)));
         }
 
         /** @var self $coordinates */
@@ -90,7 +90,6 @@ class ResizeCoordinates
             && $this->cropSize->getWidth() === $coordinates->getCropSize()->getWidth()
             && $this->cropSize->getHeight() === $coordinates->getCropSize()->getHeight()
             && $this->size->getWidth() === $coordinates->getSize()->getWidth()
-            && $this->size->getHeight() === $coordinates->getSize()->getHeight()
-        ;
+            && $this->size->getHeight() === $coordinates->getSize()->getHeight();
     }
 }

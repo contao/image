@@ -91,7 +91,7 @@ class Image implements ImageInterface
     public function getUrl(string $rootDir, string $prefix = ''): string
     {
         if (!Path::isBasePath($rootDir, $this->path)) {
-            throw new InvalidArgumentException(sprintf('Path "%s" is not inside root directory "%s"', $this->path, $rootDir));
+            throw new InvalidArgumentException(\sprintf('Path "%s" is not inside root directory "%s"', $this->path, $rootDir));
         }
 
         $url = Path::makeRelative($this->path, $rootDir);
@@ -199,8 +199,8 @@ class Image implements ImageInterface
     /**
      * Reads the SVG image file partially and returns the size of it.
      *
-     * This is faster than reading and parsing the whole SVG file just to get
-     * the size of it, especially for large files.
+     * This is faster than reading and parsing the whole SVG file just to get the size
+     * of it, especially for large files.
      */
     private function getSvgSize(): ?BoxInterface
     {
@@ -229,8 +229,8 @@ class Image implements ImageInterface
         $disableEntities = null;
 
         if (LIBXML_VERSION < 20900) {
-            // Enable the entity loader at first to make XMLReader::open() work
-            // see https://bugs.php.net/bug.php?id=73328
+            // Enable the entity loader at first to make XMLReader::open() work, see
+            // https://bugs.php.net/bug.php?id=73328
             $disableEntities = libxml_disable_entity_loader(false);
         }
 
@@ -263,7 +263,8 @@ class Image implements ImageInterface
     private function getSvgSizeFromReader(\XMLReader $reader): ?BoxInterface
     {
         // Move the pointer to the first element in the document
-        while ($reader->read() && \XMLReader::ELEMENT !== $reader->nodeType);
+        while ($reader->read() && \XMLReader::ELEMENT !== $reader->nodeType) {
+        }
 
         if (\XMLReader::ELEMENT !== $reader->nodeType || 'svg' !== $reader->name) {
             return null;

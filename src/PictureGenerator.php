@@ -93,7 +93,7 @@ class PictureGenerator implements PictureGeneratorInterface
             $config->getDensities()
             && ($config->getResizeConfig()->getWidth() || $config->getResizeConfig()->getHeight())
         ) {
-            if (!$sizesAttribute && false !== strpos($config->getDensities(), 'w')) {
+            if (!$sizesAttribute && str_contains($config->getDensities(), 'w')) {
                 $sizesAttribute = '100vw';
             }
 
@@ -138,7 +138,7 @@ class PictureGenerator implements PictureGeneratorInterface
     /**
      * Parse the densities string and return an array of scaling factors.
      *
-     * @return array<int,float>
+     * @return array<int, float>
      */
     private function parseDensities(string $densities, int $width1x): array
     {
@@ -190,7 +190,7 @@ class PictureGenerator implements PictureGeneratorInterface
 
         if ('x' === $descriptorType) {
             $srcX = $resizedImage->getDimensions()->getSize()->getWidth() / $width1x;
-            $src[1] = rtrim(rtrim(sprintf('%.3F', $srcX), '0'), '.').'x';
+            $src[1] = rtrim(rtrim(\sprintf('%.3F', $srcX), '0'), '.').'x';
         } elseif ('w' === $descriptorType) {
             $src[1] = $resizedImage->getDimensions()->getSize()->getWidth().'w';
         }

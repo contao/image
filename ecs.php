@@ -15,6 +15,7 @@ use Contao\EasyCodingStandard\Set\SetList;
 use PhpCsFixer\Fixer\Comment\HeaderCommentFixer;
 use PhpCsFixer\Fixer\ControlStructure\TrailingCommaInMultilineFixer;
 use PhpCsFixer\Fixer\FunctionNotation\UseArrowFunctionsFixer;
+use PhpCsFixer\Fixer\LanguageConstruct\GetClassToClassKeywordFixer;
 use PhpCsFixer\Fixer\Phpdoc\NoSuperfluousPhpdocTagsFixer;
 use PhpCsFixer\Fixer\PhpUnit\PhpUnitExpectationFixer;
 use Symplify\EasyCodingStandard\Config\ECSConfig;
@@ -28,6 +29,7 @@ return ECSConfig::configure()
     ])
     // Skip fixers incompatible with PHP 7.2
     ->withSkip([
+        GetClassToClassKeywordFixer::class,
         PhpUnitExpectationFixer::class => [
             'tests/ImportantPartTest.php',
         ],

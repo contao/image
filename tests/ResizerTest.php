@@ -211,7 +211,7 @@ class ResizerTest extends TestCase
         }
     }
 
-    public function getMetadata(): \Generator
+    public static function getMetadata(): iterable
     {
         $sourceSingle = [
             'iptc' => [
@@ -380,7 +380,6 @@ class ResizerTest extends TestCase
         $this->assertSame(50, $resized->getDimensions()->getSize()->getWidth());
 
         $metadataReaderWriter = $this->createMock(MetadataReaderWriter::class);
-
         $metadataReaderWriter
             ->method('parse')
             ->willReturn(new ImageMetadata(['iptc' => ['2#116' => ['Copyright 💩']]]))
@@ -759,7 +758,7 @@ class ResizerTest extends TestCase
         }
     }
 
-    public function getLongFilenames(): \Generator
+    public static function getLongFilenames(): iterable
     {
         foreach ([true, false] as $withSecret) {
             $suffix = $withSecret ? ' with secret' : ' without secret';
@@ -1179,7 +1178,7 @@ class ResizerTest extends TestCase
         $this->assertNotSame($image, $resizedImage);
     }
 
-    public function getWithOrWithoutSecret(): \Generator
+    public static function getWithOrWithoutSecret(): iterable
     {
         yield [true];
         yield [false];
@@ -1195,7 +1194,7 @@ class ResizerTest extends TestCase
         $this->assertSame($base32, $method->invoke($this->createMock(Resizer::class), $binary));
     }
 
-    public function getBase32(): \Generator
+    public static function getBase32(): iterable
     {
         yield ['', ''];
         yield [' ', '40'];
@@ -1262,8 +1261,8 @@ class ResizerTest extends TestCase
     private function assertFilePermissions(int $expectedPermissions, string $path): void
     {
         $this->assertSame(
-            sprintf('%o', $expectedPermissions & ~umask() & 0777),
-            sprintf('%o', fileperms($path) & 0777)
+            \sprintf('%o', $expectedPermissions & ~umask() & 0777),
+            \sprintf('%o', fileperms($path) & 0777)
         );
     }
 }

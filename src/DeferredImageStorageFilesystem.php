@@ -23,6 +23,7 @@ use Symfony\Component\Filesystem\Path;
 class DeferredImageStorageFilesystem implements DeferredImageStorageInterface
 {
     private const PATH_PREFIX = 'deferred';
+
     private const PATH_SUFFIX = '.json';
 
     /**
@@ -87,7 +88,7 @@ class DeferredImageStorageFilesystem implements DeferredImageStorageInterface
     {
         if (isset($this->locks[$path])) {
             if ($blocking) {
-                throw new RuntimeException(sprintf('Lock for "%s" was already acquired', $path));
+                throw new RuntimeException(\sprintf('Lock for "%s" was already acquired', $path));
             }
 
             return null;
@@ -96,14 +97,14 @@ class DeferredImageStorageFilesystem implements DeferredImageStorageInterface
         $configPath = $this->getConfigPath($path);
 
         if (!$handle = @fopen($configPath, 'r+') ?: @fopen($configPath, 'r')) {
-            throw new FileNotExistsException(sprintf('Unable to open file "%s"', $configPath));
+            throw new FileNotExistsException(\sprintf('Unable to open file "%s"', $configPath));
         }
 
         if (!flock($handle, LOCK_EX | ($blocking ? 0 : LOCK_NB))) {
             fclose($handle);
 
             if ($blocking) {
-                throw new RuntimeException(sprintf('Unable to acquire lock for file "%s"', $configPath));
+                throw new RuntimeException(\sprintf('Unable to acquire lock for file "%s"', $configPath));
             }
 
             return null;
@@ -120,7 +121,7 @@ class DeferredImageStorageFilesystem implements DeferredImageStorageInterface
     public function releaseLock(string $path): void
     {
         if (!isset($this->locks[$path])) {
-            throw new RuntimeException(sprintf('No acquired lock for "%s" exists', $path));
+            throw new RuntimeException(\sprintf('No acquired lock for "%s" exists', $path));
         }
 
         flock($this->locks[$path], LOCK_UN | LOCK_NB);
@@ -171,6 +172,7 @@ class DeferredImageStorageFilesystem implements DeferredImageStorageInterface
 
         return new class($iterator, $this->cacheDir, self::PATH_SUFFIX) extends \IteratorIterator {
             private $cacheDir;
+
             private $suffix;
 
             public function __construct(\Traversable $iterator, string $cacheDir, string $suffix)
@@ -193,7 +195,7 @@ class DeferredImageStorageFilesystem implements DeferredImageStorageInterface
     private function getConfigPath(string $path): string
     {
         if (preg_match('(^/|/$|//|/\.\.|^\.\.)', $path)) {
-            throw new InvalidArgumentException(sprintf('Invalid storage key "%s"', $path));
+            throw new InvalidArgumentException(\sprintf('Invalid storage key "%s"', $path));
         }
 
         return Path::join($this->cacheDir, $path.self::PATH_SUFFIX);
@@ -217,7 +219,7 @@ class DeferredImageStorageFilesystem implements DeferredImageStorageInterface
             // Delete the file if the contents are invalid
             $this->delete($path);
 
-            throw new InvalidArgumentException(sprintf('Invalid JSON data: expected array, got "%s"', \gettype($content)));
+            throw new InvalidArgumentException(\sprintf('Invalid JSON data: expected array, got "%s"', \gettype($content)));
         }
 
         return $content;

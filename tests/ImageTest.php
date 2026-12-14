@@ -91,7 +91,7 @@ class ImageTest extends TestCase
 
     public function testGetUrl(): void
     {
-        $ds = DIRECTORY_SEPARATOR;
+        $ds = \DIRECTORY_SEPARATOR;
         $image = $this->createImage("C:{$ds}path{$ds}to{$ds}a{$ds}filename with special&<>\"'%2Fchars.jpeg");
 
         $this->assertSame('path/to/a/filename%20with%20special%26%3C%3E%22%27%252Fchars.jpeg', $image->getUrl('C:/'));
@@ -113,7 +113,7 @@ class ImageTest extends TestCase
 
     public function testGetUrlRealtivePath(): void
     {
-        $ds = DIRECTORY_SEPARATOR;
+        $ds = \DIRECTORY_SEPARATOR;
 
         foreach ([
             '/path/to/a/file.png',
@@ -247,7 +247,7 @@ class ImageTest extends TestCase
         $this->assertSame($expectedOrientation ?? $orientation, $dimensions->getOrientation());
     }
 
-    public function getDimensionsFromExifRotated(): \Generator
+    public static function getDimensionsFromExifRotated(): iterable
     {
         yield [ImageDimensions::ORIENTATION_NORMAL, 22, 11, 22, 11];
         yield [ImageDimensions::ORIENTATION_90, 22, 11, 11, 22];
