@@ -153,10 +153,12 @@ jobs:
 
             - name: Install the dependencies
               run: |
-                  if [ "${{ matrix.php }}" = "8" ]; then composer require contao/imagine-svg:1.0.2 --no-update; fi
+                  if php -r 'exit(PHP_MAJOR_VERSION === 8 ? 0 : 1);'; then composer require contao/imagine-svg:1.0.2 --no-update; fi
                   composer update --prefer-lowest --prefer-stable --no-interaction --no-suggest --no-progress
 
             - name: Run the unit tests
+              env:
+                  SYMFONY_DEPRECATIONS_HELPER: "max[self]=0"
               run: vendor/bin/phpunit --colors=always
 
     windows:

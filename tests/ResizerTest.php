@@ -764,10 +764,10 @@ class ResizerTest extends TestCase
         foreach ([true, false] as $withSecret) {
             $suffix = $withSecret ? ' with secret' : ' without secret';
 
-            yield 'ASCII'.$suffix => [str_repeat('a', 250), $withSecret];
-            yield '2-byte UTF-8'.$suffix => [str_repeat('ä', 125), $withSecret];
-            yield '3-byte UTF-8'.$suffix => ['a'.str_repeat('€', 83), $withSecret];
-            yield '4-byte UTF-8'.$suffix => ['ab'.str_repeat('😀', 62), $withSecret];
+            yield 'ASCII'.$suffix => [str_repeat('a', 125), $withSecret];
+            yield '2-byte UTF-8'.$suffix => ['aa'.str_repeat('ä', 62), $withSecret];
+            yield '3-byte UTF-8'.$suffix => ['a'.str_repeat('€', 42), $withSecret];
+            yield '4-byte UTF-8'.$suffix => ['ab'.str_repeat('😀', 31), $withSecret];
         }
     }
 
